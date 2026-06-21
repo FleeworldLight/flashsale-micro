@@ -1,0 +1,29 @@
+# 不推送的文件
+综合实验报告.md
+启动说明.txt
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.log
+logs/
+
+# H2 database
+data/
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/package-lock.json
+
+# OS
+.DS_Store
+Thumbs.db
