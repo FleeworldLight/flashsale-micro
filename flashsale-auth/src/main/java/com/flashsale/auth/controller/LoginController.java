@@ -4,6 +4,7 @@ import com.flashsale.common.dto.Result;
 import com.flashsale.common.entity.User;
 import com.flashsale.common.util.JwtUtil;
 import org.springframework.web.bind.annotation.*;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -18,19 +19,26 @@ public class LoginController {
         userMap.put("admin", admin);
     }
     @PostMapping("/login")
-    public Result<String> login(@RequestBody User user) {
+    public Result<Map<String, Object>> login(@RequestBody User user) {
         User u = userMap.get(user.getUsername());
         if (u == null || !u.getPassword().equals(user.getPassword()))
             return Result.error("用户名或密码错误");
         String token = JwtUtil.generateToken(u.getId(), u.getUsername());
-        return Result.success(token);
+        Map<String, Object> data = new HashMap<>();
+        data.put("token", token);
+        data.put("userId", u.getId());
+        return Result.success(data);
     }
     @PostMapping("/register")
-    public Result<String> register(@RequestBody User user) {
+    public Result<Map<String, Object>> register(@RequestBody User user) {
         if (userMap.containsKey(user.getUsername()))
             return Result.error("用户名已存在");
         user.setId((long)(userMap.size() + 1));
         userMap.put(user.getUsername(), user);
-        return Result.success("注册成功");
+        String token = JwtUtil.generateToken(user.getId(), user.getUsername());
+        Map<String, Object> data = new HashMap<>();
+        data.put("token", token);
+        data.put("userId", user.getId());
+        return Result.success(data);
     }
 }

@@ -65,8 +65,8 @@ export default {
         try {
           const res = await loginApi(this.form)
           if (res.code === 200) {
-            localStorage.setItem('token', res.data)
-            localStorage.setItem('userId', '1')
+            localStorage.setItem('token', res.data.token)
+            localStorage.setItem('userId', String(res.data.userId))
             ElMessage.success('登录成功')
             const redirect = this.$route.query.redirect || '/seckill'
             this.$router.push(redirect)

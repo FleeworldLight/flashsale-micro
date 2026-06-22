@@ -49,7 +49,7 @@ public class SeckillController {
         Long userId = JwtUtil.getUserId(token);
         Seckill seckill = seckillMap.get(seckillId);
         if (seckill == null) return Result.error("秒杀活动不存在");
-        if (seckill.getStock() <= 0) return Result.error("已售罄");
+        if (seckillService.getStock(seckillId) <= 0) return Result.error("已售罄");
         Orders order = seckillService.processSeckill(userId, seckill);
         if (order != null) return Result.success(order);
         return Result.error("秒杀失败，库存不足");

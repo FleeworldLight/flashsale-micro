@@ -54,6 +54,9 @@ export default {
   },
   async created() {
     await this.fetchOrders()
+    if (this.orders.length === 0) {
+      setTimeout(() => { this.fetchOrders() }, 2000)
+    }
   },
   methods: {
     async fetchOrders() {

@@ -20,6 +20,10 @@ public class SeckillService {
         stockMap.put(1L, 10);
         stockMap.put(2L, 5);
     }
+    public int getStock(Long seckillId) {
+        return stockMap.getOrDefault(seckillId, 0);
+    }
+
     public Orders processSeckill(Long userId, Seckill seckill) {
         synchronized (this) {
             Integer stock = stockMap.get(seckill.getId());

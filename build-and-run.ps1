@@ -1,4 +1,4 @@
-Write-Host "===== 秒杀系统启动脚本 =====" -ForegroundColor Cyan
+﻿Write-Host "===== 秒杀系统启动脚本 =====" -ForegroundColor Cyan
 
 Write-Host ""
 Write-Host "环境检测:" -ForegroundColor Yellow
@@ -49,12 +49,12 @@ Write-Host "3. 按顺序启动微服务" -ForegroundColor Yellow
 if (-not (Test-Path "logs")) { New-Item -ItemType Directory -Path "logs" -Force | Out-Null }
 
 $services = @(
-    @{Name="Auth服务"; Jar="flashsale-auth\target\flashsale-auth-1.0.0.jar"; Port=8001},
-    @{Name="用户服务"; Jar="flashsale-user\target\flashsale-user-1.0.0.jar"; Port=8002},
-    @{Name="商品服务"; Jar="flashsale-product\target\flashsale-product-1.0.0.jar"; Port=8003},
-    @{Name="订单服务"; Jar="flashsale-order\target\flashsale-order-1.0.0.jar"; Port=8004},
-    @{Name="秒杀服务"; Jar="flashsale-seckill\target\flashsale-seckill-1.0.0.jar"; Port=8005},
-    @{Name="网关服务"; Jar="flashsale-gateway\target\flashsale-gateway-1.0.0.jar"; Port=8000}
+    @{Name="Auth服务"; Jar="flashsale-auth\target\flashsale-auth-1.0.0-exec.jar"; Port=8001},
+    @{Name="用户服务"; Jar="flashsale-user\target\flashsale-user-1.0.0-exec.jar"; Port=8002},
+    @{Name="商品服务"; Jar="flashsale-product\target\flashsale-product-1.0.0-exec.jar"; Port=8003},
+    @{Name="订单服务"; Jar="flashsale-order\target\flashsale-order-1.0.0-exec.jar"; Port=8004},
+    @{Name="秒杀服务"; Jar="flashsale-seckill\target\flashsale-seckill-1.0.0-exec.jar"; Port=8005},
+    @{Name="网关服务"; Jar="flashsale-gateway\target\flashsale-gateway-1.0.0-exec.jar"; Port=8000}
 )
 
 foreach ($svc in $services) {
